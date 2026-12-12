@@ -66,11 +66,11 @@ tailwind.config = {
     </a>
     <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
       <li><a class="nav-link hover:underline underline-offset-8" href="#about">About</a></li>
-      <li><a class="nav-link hover:underline underline-offset-8" href="#work">Teaching &amp; Research</a></li>
-      <li><a class="nav-link hover:underline underline-offset-8" href="#skills">Competencies</a></li>
+      <li><a class="nav-link hover:underline underline-offset-8" href="#reflections">Topic Reflections</a></li>
       <li><a class="nav-link hover:underline underline-offset-8" href="#contact">Contact</a></li>
     </ul>
     <div class="flex items-center gap-2">
+      <button id="authBtn" type="button" class="surface rounded-full px-4 h-10 text-sm font-semibold">Sign in</button>
       <button id="themeToggle" class="w-10 h-10 grid place-items-center rounded-full surface" aria-label="Switch to dark theme" aria-pressed="false">
         <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
         <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -83,8 +83,7 @@ tailwind.config = {
   <div id="mobileMenu" class="hidden md:hidden border-t px-5 py-4" style="border-color:var(--line);background:var(--bg)">
     <ul class="grid gap-1 text-base font-medium">
       <li><a class="block py-3" href="#about">About</a></li>
-      <li><a class="block py-3" href="#work">Teaching &amp; Research</a></li>
-      <li><a class="block py-3" href="#skills">Competencies</a></li>
+      <li><a class="block py-3" href="#reflections">Topic Reflections</a></li>
       <li><a class="block py-3" href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -105,7 +104,7 @@ tailwind.config = {
       I'm Shekinah Lei Dela Peña, a BSEd Science student who designs inquiry-based lessons, builds hands-on and digital instructional materials, and researches how Filipino learners understand science.
     </p>
     <div class="flex flex-wrap gap-3 mt-8">
-      <a href="#work" class="btn-primary font-semibold px-6 py-3.5 rounded-xl">View Teaching &amp; Research</a>
+      <a href="#reflections" class="btn-primary font-semibold px-6 py-3.5 rounded-xl">View Topic Reflections</a>
       <a href="#contact" class="btn-ghost font-semibold px-6 py-3.5 rounded-xl">Contact Me</a>
     </div>
   </div>
@@ -161,24 +160,25 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work" class="max-w-6xl mx-auto px-5 py-20">
-  <div class="reveal max-w-2xl">
-    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Teaching artifacts, lesson plans, and research</h2>
-    <p class="muted mt-4 text-lg">Select any card to read the objectives, procedure, assessment, and reflection.</p>
+<!-- TOPIC REFLECTIONS -->
+<section id="reflections" class="max-w-6xl mx-auto px-5 py-20">
+  <div class="max-w-2xl">
+    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Topic Reflections</h2>
+    <p class="muted mt-4 text-lg">Reflections posted by the site owner will appear here.</p>
   </div>
-  <div class="flex flex-wrap gap-2 mt-8" role="group" aria-label="Filter portfolio items" id="filters"></div>
-  <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8"></div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="border-y" style="border-color:var(--line)">
-  <div class="max-w-6xl mx-auto px-5 py-20">
-    <div class="reveal max-w-2xl">
-      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight">Pedagogical and science competencies</h2>
-      <p class="muted mt-4 text-lg">What I can teach, how I assess it, and the tools I use to deliver it.</p>
-    </div>
-    <div id="skillGrid" class="grid md:grid-cols-3 gap-5 mt-10"></div>
+  <div id="postWrap" hidden class="surface rounded-2xl p-6 mt-8">
+    <form id="postForm">
+      <label for="postText" class="font-semibold text-sm">New reflection</label>
+      <textarea id="postText" rows="4" required placeholder="Write a reflection..." style="width:100%;margin-top:.5rem;border-radius:.5rem;padding:.75rem 1rem;border:1px solid var(--line,#cbd5e1);background:var(--bg);color:var(--text)"></textarea>
+      <button type="submit" style="margin-top:.75rem;background:#0f766e;color:#fff;border-radius:.75rem;padding:.7rem 1.25rem;font-weight:600;border:0;cursor:pointer">Post reflection</button>
+    </form>
+  </div>
+  <p id="postHint" class="muted mt-6 text-sm">Visitors: sign in with your email above so your visit is recorded on this device. Only the site owner can post reflections.</p>
+  <div id="reflectionPosts" class="grid gap-4 mt-8"></div>
+  <div id="visitsWrap" hidden class="surface rounded-2xl p-6 mt-8">
+    <h3 class="font-display font-bold text-xl">Visit log</h3>
+    <p class="muted text-sm mt-1">Emails recorded when visitors sign in on this device.</p>
+    <ul id="visitsList" class="grid gap-2 mt-4 text-sm"></ul>
   </div>
 </section>
 
@@ -229,6 +229,28 @@ tailwind.config = {
     <a href="#home" class="font-semibold hover:underline">Back to top</a>
   </div>
 </footer>
+
+
+<div id="authModal" style="display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:1rem;">
+  <div class="surface rounded-2xl p-6 w-full" style="max-width:26rem;background:var(--surface);color:var(--text);">
+    <div class="flex items-start justify-between gap-4">
+      <h3 class="font-bold text-xl">Sign in</h3>
+      <button id="authClose" type="button" aria-label="Close" style="font-size:1.4rem;line-height:1;background:none;border:0;cursor:pointer;color:inherit;">&times;</button>
+    </div>
+    <div id="authFormWrap">
+      <p class="muted text-sm mt-2">Enter your email to mark your visit. No password or verification needed.</p>
+      <form id="authForm" class="grid gap-3 mt-4">
+        <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" style="width:100%;border-radius:.5rem;padding:.75rem 1rem;border:1px solid var(--line,#cbd5e1);background:var(--bg);color:var(--text)">
+        <p id="authError" hidden class="text-sm" style="color:#dc2626">Please enter a valid email address.</p>
+        <button type="submit" style="background:#0f766e;color:#fff;border-radius:.75rem;padding:.75rem 1.25rem;font-weight:600;border:0;cursor:pointer">Sign in</button>
+      </form>
+    </div>
+    <div id="signedBox" hidden>
+      <p class="mt-3 text-sm">Signed in as <strong id="authUserLabel"></strong></p>
+      <button id="signOutBtn" type="button" style="margin-top:1rem;background:none;color:inherit;border:1.5px solid currentColor;border-radius:.75rem;padding:.6rem 1.1rem;font-weight:600;cursor:pointer">Sign out</button>
+    </div>
+  </div>
+</div>
 
 <dialog id="modal" aria-labelledby="mTitle">
   <div class="flex items-start justify-between gap-4 p-6 border-b sticky top-0 z-10" style="border-color:var(--line);background:var(--surface)">
@@ -358,7 +380,7 @@ tailwind.config = {
 
   /* Cards + filters */
   const cats = ["All", ...new Set(ITEMS.map(i => i.cat))];
-  const filters = $("#filters"), cards = $("#cards");
+  const filters = $("#filters") || document.createElement("div"), cards = $("#cards") || document.createElement("div");
   let active = "All";
   cats.forEach(c => {
     const b = el("button", "filter-btn text-sm font-semibold px-4 py-2 rounded-full surface", c);
@@ -424,7 +446,7 @@ tailwind.config = {
   modal.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
 
   /* Skills */
-  const grid = $("#skillGrid");
+  const grid = $("#skillGrid") || document.createElement("div");
   SKILLS.forEach(g => {
     const box = el("div", "surface rounded-2xl p-6 reveal");
     box.appendChild(el("h3", "font-display font-bold text-xl", g.group));
@@ -488,7 +510,106 @@ tailwind.config = {
   const spy = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) links.forEach(l => { const on = l.getAttribute("href") === "#" + en.target.id; l.classList.toggle("underline", on); if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); });
   }), { rootMargin: "-40% 0px -55% 0px" });
-  ["about","work","skills","contact"].forEach(id => spy.observe(document.getElementById(id)));
+  ["about","reflections","contact"].forEach(id => spy.observe(document.getElementById(id)));
+})();
+</script>
+<script>
+(function(){
+  var OWNER = 'shekinahleid@gmail.com';
+  var USER_KEY = 'topic_reflections_user', VISITS_KEY = 'topic_reflections_visits', POSTS_KEY = 'topic_reflections_posts';
+  function load(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  var user = load(USER_KEY, '') || '';
+  var visits = load(VISITS_KEY, []);
+  var posts = load(POSTS_KEY, []);
+  if (!Array.isArray(visits)) visits = [];
+  if (!Array.isArray(posts)) posts = [];
+  var authBtn = document.getElementById('authBtn'), authModal = document.getElementById('authModal'),
+      authForm = document.getElementById('authForm'), authEmail = document.getElementById('authEmail'),
+      authError = document.getElementById('authError'), authFormWrap = document.getElementById('authFormWrap'),
+      signedBox = document.getElementById('signedBox'), authUserLabel = document.getElementById('authUserLabel'),
+      signOutBtn = document.getElementById('signOutBtn'), authClose = document.getElementById('authClose'),
+      postWrap = document.getElementById('postWrap'), postForm = document.getElementById('postForm'),
+      postText = document.getElementById('postText'), postHint = document.getElementById('postHint'),
+      reflectionPosts = document.getElementById('reflectionPosts'), visitsWrap = document.getElementById('visitsWrap'),
+      visitsList = document.getElementById('visitsList');
+  if (!authBtn || !authModal || !reflectionPosts) return;
+  function isOwner(){ return user === OWNER; }
+  function fmt(iso){ try { return new Date(iso).toLocaleString(); } catch(e){ return String(iso); } }
+  function renderPosts(){
+    reflectionPosts.innerHTML = '';
+    if (!posts.length){
+      var p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Nothing posted yet.';
+      reflectionPosts.appendChild(p); return;
+    }
+    posts.slice().reverse().forEach(function(post, idx){
+      var realIdx = posts.length - 1 - idx;
+      var card = document.createElement('article'); card.className = 'surface rounded-2xl p-6';
+      var body = document.createElement('p'); body.className = 'mt-2 leading-relaxed';
+      body.style.whiteSpace = 'pre-wrap'; body.textContent = post.text;
+      var meta = document.createElement('p'); meta.className = 'muted text-sm mt-3';
+      meta.textContent = fmt(post.at);
+      card.appendChild(body); card.appendChild(meta);
+      if (isOwner()){
+        var del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
+        del.className = 'mt-3 text-sm font-semibold underline';
+        del.addEventListener('click', function(){ posts.splice(realIdx, 1); save(POSTS_KEY, posts); renderPosts(); });
+        card.appendChild(del);
+      }
+      reflectionPosts.appendChild(card);
+    });
+  }
+  function renderVisits(){
+    visitsList.innerHTML = '';
+    if (!visits.length){
+      var li = document.createElement('li'); li.textContent = 'No sign-ins recorded on this device yet.';
+      visitsList.appendChild(li); return;
+    }
+    visits.slice().reverse().forEach(function(v){
+      var li = document.createElement('li');
+      li.textContent = v.at ? (fmt(v.at) + ' \u2014 ' + v.email) : v.email;
+      visitsList.appendChild(li);
+    });
+  }
+  function renderAuth(){
+    authBtn.textContent = user ? user : 'Sign in';
+    authBtn.title = user ? ('Signed in as ' + user) : 'Sign in with your email';
+    signedBox.hidden = !user;
+    authFormWrap.hidden = !!user;
+    if (user) authUserLabel.textContent = user + (isOwner() ? ' (owner)' : '');
+    postWrap.hidden = !isOwner();
+    if (postHint) postHint.style.display = isOwner() ? 'none' : '';
+    visitsWrap.hidden = !isOwner();
+    if (isOwner()) renderVisits();
+    renderPosts();
+  }
+  function openModal(){ authModal.style.display = 'flex'; if (!user && authEmail) authEmail.focus(); }
+  function closeModal(){ authModal.style.display = 'none'; }
+  authBtn.addEventListener('click', openModal);
+  authClose.addEventListener('click', closeModal);
+  authModal.addEventListener('click', function(e){ if (e.target === authModal) closeModal(); });
+  authForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = authEmail.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ authError.hidden = false; return; }
+    authError.hidden = true;
+    user = email; save(USER_KEY, user);
+    visits.push({ email: email, at: new Date().toISOString() }); save(VISITS_KEY, visits);
+    authEmail.value = '';
+    renderAuth(); closeModal();
+  });
+  signOutBtn.addEventListener('click', function(){
+    user = ''; try { localStorage.removeItem(USER_KEY); } catch(e){}
+    renderAuth(); closeModal();
+  });
+  postForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!isOwner()) return;
+    var text = postText.value.trim(); if (!text) return;
+    posts.push({ text: text, at: new Date().toISOString() }); save(POSTS_KEY, posts);
+    postText.value = ''; renderPosts();
+  });
+  renderAuth();
 })();
 </script>
 </body>
